@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertemuan 5: Struktur Kontrol Perulangan & Nested Loop — Informatika Kelas X</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            darkbg: '#0B1120',
+            cardbg: '#111827',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-darkbg text-slate-200 font-sans antialiased selection:bg-purple-500/30 selection:text-purple-200 min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-darkbg/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/40 flex items-center justify-center text-purple-400 text-xl shrink-0">
+            <i class="fa-solid fa-repeat"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                Pertemuan 5 dari 8 • 90 Menit
+              </span>
+              <span class="text-[11px] font-mono text-slate-400">Bab 2: Algoritma &amp; Struktur Data</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold text-white tracking-tight mt-0.5">
+              Struktur Kontrol Perulangan (For, While, Do-While) &amp; Nested Loop
+            </h1>
+          </div>
+        </div>
+
+        <!-- Progres Pertemuan 5 -->
+        <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2">
+          <div class="flex-1 min-w-[160px] sm:min-w-[200px]">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-slate-300 font-medium">Progres Sesi 5</span>
+              <span id="p5-progress-text" class="font-mono font-bold text-emerald-400">0% (0/4 Tahap)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="p5-progress-bar" class="h-full bg-gradient-to-r from-purple-400 via-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <button onclick="resetSession5()" class="text-xs text-slate-400 hover:text-rose-400 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:bg-slate-800 transition" title="Ulangi Pertemuan 5">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- 1. RENCANA PEMBELAJARAN 90 MENIT -->
+    <section class="bg-gradient-to-r from-slate-900 via-slate-900 to-purple-950/25 border border-slate-800 rounded-2xl p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-mono text-purple-300 bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-clock"></i> Alur Kegiatan Kelas (90 Menit)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Mengotomatisasi Pekerjaan Berulang Tanpa Lelah (Iterasi)</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Keunggulan utama komputer adalah mampu memproses data ribuan kali secara berulang tanpa bosan. Pada sesi ini kita mempelajari 3 jenis perulangan Bahasa C (<code class="text-purple-300">for</code>, <code class="text-cyan-300">while</code>, <code class="text-amber-300">do-while</code>), mencegah <em>infinite loop</em>, hingga merancang <strong>perulangan bersarang (nested loop)</strong> untuk menggambar pola!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 text-xs shrink-0 lg:w-80">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-purple-400 font-bold">00–20 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">1. For, While &amp; Do-While</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-cyan-400 font-bold">20–40 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">2. Nested Loop (Pola)</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-amber-400 font-bold">40–65 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">3. Lab Pola Bintang &amp; X</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-mono text-emerald-400 font-bold">65–90 Menit</div>
+            <div class="text-slate-200 font-semibold mt-0.5">4. Aktivitas 10.2-06</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TAHAP 1: TIGA JENIS PERULANGAN (FOR, WHILE, DO-WHILE) & INFINITE LOOP -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-purple-400 uppercase">Tahap 1 • Konsep Iterasi &amp; Kondisi Berhenti (Stopping Criteria)</span>
+          <h3 class="text-lg font-bold text-white">Perbandingan <code class="text-purple-300">for</code>, <code class="text-cyan-300">while</code>, dan <code class="text-amber-300">do-while</code></h3>
+        </div>
+        <button onclick="toggleStageDone(1)" id="btn-stage-1" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center">
+          <i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham Tahap 1
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <!-- Kartu 1: FOR LOOP -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-purple-400 text-sm">1. for loop</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-300">Jumlah Pasti</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">
+              Digunakan jika <strong>jumlah perulangan sudah diketahui</strong> (misal: menghitung rataan <code>n</code> bilangan). Terdiri atas 3 bagian: inisialisasi, kondisi berhenti, dan pembaruan counter.
+            </p>
+            <pre class="bg-slate-900 border border-slate-800 rounded-lg p-2.5 font-mono text-[11px] text-slate-200 overflow-x-auto"><span class="text-purple-400">for</span> (i = <span class="text-amber-300">0</span>; i &lt; n; i++) {
+    <span class="text-sky-300">printf</span>(<span class="text-emerald-300">"%d\n"</span>, i);
+}</pre>
+          </div>
+          <div class="text-[11px] text-rose-300 bg-rose-950/30 border border-rose-500/20 rounded-lg p-2">
+            <strong>Waspada Infinite Loop:</strong> Jika menulis <code>for(i=0; i&lt;n; i--)</code>, nilai <code>i</code> terus mengecil dan tidak pernah mencapai <code>n</code>!
+          </div>
+        </div>
+
+        <!-- Kartu 2: WHILE LOOP -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-cyan-400 text-sm">2. while loop</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300">Sentinel (-1)</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">
+              Digunakan jika jumlah perulangan belum diketahui, tetapi kita tahu <strong>syarat berhentinya</strong> (misal: sortir kembang kol sampai membaca angka <code>-1</code>).
+            </p>
+            <pre class="bg-slate-900 border border-slate-800 rounded-lg p-2.5 font-mono text-[11px] text-slate-200 overflow-x-auto"><span class="text-sky-300">scanf</span>(<span class="text-emerald-300">"%f"</span>, &amp;berat);
+<span class="text-purple-400">while</span> (berat != <span class="text-amber-300">-1</span>) {
+    <span class="text-slate-500">// proses sortir</span>
+    <span class="text-sky-300">scanf</span>(<span class="text-emerald-300">"%f"</span>, &amp;berat);
+}</pre>
+          </div>
+          <div class="text-[11px] text-slate-400 bg-slate-900/80 border border-slate-800 rounded-lg p-2">
+            Syarat dicek di awal: jika masukan pertama langsung <code>-1</code>, isi blok dijalankan <strong>0 kali</strong>.
+          </div>
+        </div>
+
+        <!-- Kartu 3: DO-WHILE LOOP -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-amber-400 text-sm">3. do ... while</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300">Minimal 1x</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">
+              Mirip dengan <code>while</code>, namun pengecekan kondisi berada di akhir blok. Blok pernyataan dijamin <strong>dieksekusi minimal 1 kali</strong>.
+            </p>
+            <pre class="bg-slate-900 border border-slate-800 rounded-lg p-2.5 font-mono text-[11px] text-slate-200 overflow-x-auto"><span class="text-purple-400">do</span> {
+    <span class="text-sky-300">scanf</span>(<span class="text-emerald-300">"%d"</span>, &amp;bil);
+} <span class="text-purple-400">while</span> (!(bil &gt; <span class="text-amber-300">0</span>));</pre>
+          </div>
+          <div class="text-[11px] text-slate-400 bg-slate-900/80 border border-slate-800 rounded-lg p-2">
+            Cocok untuk validasi masukan pengguna (meminta input ulang hingga pengguna mengetik bilangan positif).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TAHAP 2: PERULANGAN BERSARANG (NESTED LOOP) -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-cyan-400 uppercase">Tahap 2 • Iterasi Dua Dimensi (Baris &amp; Kolom)</span>
+          <h3 class="text-lg font-bold text-white">Memahami Cara Kerja Perulangan Bersarang (<code class="text-cyan-300">Nested Loop</code>)</h3>
+        </div>
+        <button onclick="toggleStageDone(2)" id="btn-stage-2" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center">
+          <i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham Nested Loop
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2 mb-3">
+              <span class="font-bold text-cyan-300">segitiga_terbalik.c (Problem 5)</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 text-purple-300 border border-slate-800">Baris &amp; Kolom</span>
+            </div>
+            <pre class="text-slate-200 leading-relaxed overflow-x-auto"><span class="text-cyan-400">int</span> i, j, n;
+<span class="text-sky-300">scanf</span>(<span class="text-emerald-300">"%d"</span>, &amp;n);
+
+<span class="text-purple-400">for</span> (i = <span class="text-amber-300">0</span>; i &lt; n; i++) {          <span class="text-slate-500">// Loop Luar: mengatur BARIS ke-i</span>
+    <span class="text-purple-400">for</span> (j = <span class="text-amber-300">0</span>; j &lt; n - i; j++) {  <span class="text-slate-500">// Loop Dalam: mencetak KOLOM '*'</span>
+        <span class="text-sky-300">printf</span>(<span class="text-emerald-300">"*"</span>);
+    }
+    <span class="text-sky-300">printf</span>(<span class="text-emerald-300">"\n"</span>);                  <span class="text-slate-500">// Pindah baris baru setiap 1 baris selesai</span>
+}</pre>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80 text-[11px] font-sans text-slate-400">
+            <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>
+            <strong>Kunci Memahami Nested Loop:</strong> Setiap <strong>1 kali putaran</strong> pada loop luar (<code>i</code>), loop dalam (<code>j</code>) akan diselesaikan sampai tuntas dari awal hingga akhir!
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-3 text-xs flex flex-col justify-center">
+          <div class="font-bold text-white text-sm">Logika Koordinat Pola Huruf X (Problem 6):</div>
+          <p class="text-slate-300 leading-relaxed">
+            Pada matriks ukuran <code>n &times; n</code> dengan indeks baris <code>i</code> (0 s.d. n-1) dan kolom <code>j</code> (0 s.d. n-1), karakter bintang <code>*</code> hanya dicetak pada dua garis diagonal:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono">
+            <div class="bg-slate-900 border border-cyan-500/30 rounded-lg p-3">
+              <div class="text-cyan-400 font-bold">Diagonal Utama (\)</div>
+              <div class="text-white mt-1">i == j</div>
+              <div class="font-sans text-[11px] text-slate-400 mt-0.5">(0,0), (1,1), (2,2), ...</div>
+            </div>
+            <div class="bg-slate-900 border border-amber-500/30 rounded-lg p-3">
+              <div class="text-amber-400 font-bold">Diagonal Samping (/)</div>
+              <div class="text-white mt-1">i + j == n - 1</div>
+              <div class="font-sans text-[11px] text-slate-400 mt-0.5">(0,4), (1,3), (2,2), ...</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Jika kedua syarat tersebut salah, program akan mencetak karakter strip (<code>-</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TAHAP 3: SIMULATOR NESTED LOOP (POLA SEGITIGA & POLA X) -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-amber-400 uppercase">Tahap 3 • Laboratorium Visual Nested Loop (Problem 5 &amp; 6)</span>
+          <h3 class="text-lg font-bold text-white">Simulator Generator Pola Bintang &amp; Pola Huruf X</h3>
+        </div>
+        <span id="loop-sim-badge" class="self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400">
+          Belum Diuji (Uji Minimal 2 Pola)
+        </span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Atur ukuran <code>n</code> (1–15) dan pilih jenis pola pada <strong>Aktivitas 10.2-06 Problem 5 &amp; 6</strong> di bawah ini untuk melihat bagaimana iterasi baris <code>i</code> dan kolom <code>j</code> membentuk keluaran di konsol!
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Panel Kontrol (5 Kolom) -->
+        <div class="lg:col-span-5 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4 text-xs">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="font-bold text-white">Ukuran Matriks (int n):</label>
+              <span id="loop-n-display" class="font-mono font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded">n = 5</span>
+            </div>
+            <input type="range" id="loop-n-slider" min="2" max="12" value="5" oninput="document.getElementById('loop-n-display').textContent = 'n = ' + this.value" class="w-full accent-amber-400 cursor-pointer">
+            <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+              <span>2</span>
+              <span>5 (Ganjil)</span>
+              <span>6 (Genap)</span>
+              <span>12</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-slate-400 font-semibold">Pilih Program Nested Loop:</div>
+            <button onclick="renderLoopPattern('triangle')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-cyan-300 transition flex items-center justify-between">
+              <span>1. Problem 5: Segitiga Siku (*)</span>
+              <i class="fa-solid fa-play text-[10px]"></i>
+            </button>
+            <button onclick="renderLoopPattern('patternX')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-amber-300 transition flex items-center justify-between">
+              <span>2. Problem 6: Pola Huruf X (* dan -)</span>
+              <i class="fa-solid fa-play text-[10px]"></i>
+            </button>
+            <button onclick="renderLoopPattern('twoCounter')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-purple-300 transition flex items-center justify-between">
+              <span>3. Hal. 70: Deret Dua Counter (i..n)</span>
+              <i class="fa-solid fa-play text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Layar Konsol Output (7 Kolom) -->
+        <div class="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-xl p-5 font-mono text-xs space-y-3">
+          <div class="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
+            <span><i class="fa-solid fa-terminal text-amber-400 mr-1.5"></i> Konsol Keluaran Program C</span>
+            <span id="loop-stats-label" class="text-[11px] text-slate-400">Total Iterasi: -</span>
+          </div>
+          <pre id="loop-console-output" class="text-emerald-300 text-sm leading-snug tracking-widest bg-slate-900/70 border border-slate-800/80 rounded-lg p-4 min-h-[165px] overflow-x-auto">Pilih salah satu tombol pola di sebelah kiri untuk menjalankan nested loop...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TAHAP 4: LEMBAR KERJA DIGITAL AKTIVITAS 10.2-06-U -->
+    <section class="bg-cardbg border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-emerald-400 uppercase">Tahap 4 • Lembar Kerja Siswa (Aktivitas 10.2-06-U)</span>
+          <h3 class="text-lg font-bold text-white">Latihan Mandiri: Penelusuran Perulangan &amp; Mesin Sortir Kembang Kol</h3>
+        </div>
+        <span id="badge-wk5-done" class="self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400">
+          Belum Selesai
+        </span>
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-xs sm:text-sm text-slate-300">
+        Selesaikan 5 soal penelusuran perulangan berdasarkan materi Subbab B.4 dan <strong>Aktivitas 10.2-06-U</strong> berikut ini:
+      </div>
+
+      <!-- Tabel 5 Soal Perulangan -->
+      <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left font-mono text-xs">
+            <thead class="bg-slate-900 text-slate-300 border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">No</th>
+                <th class="py-2.5 px-3">Deskripsi / Potongan Kode Program</th>
+                <th class="py-2.5 px-3">Jawaban Siswa</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 text-slate-200">
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">1</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">For Loop Dasar (Hal. 64):</strong><br>
+                  <code class="text-amber-300 font-mono">for (i = 0; i &lt; 5; i++) printf("%d ", i);</code><br>
+                  Berapa <strong>jumlah baris/angka</strong> yang dicetak ke layar?
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk5-q1" placeholder="Angka..." class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">2</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Problem 2 (Menghitung Rataan):</strong><br>
+                  Masukan <code>n = 4</code> dengan data bilangan: <code class="text-cyan-300 font-mono">10, 20, 30, 40</code>.<br>
+                  Berapa nilai rata-rata bulatnya?
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk5-q2" placeholder="Angka..." class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">3</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Problem 4 (Mesin Sortir Kembang Kol):</strong><br>
+                  Kategori: Kecil (<code>&lt; 50g</code>), Sedang (<code>50–200g</code>), Jumbo (<code>&gt; 200g</code>), berhenti saat <code>-1</code>.<br>
+                  Masukan: <code class="text-cyan-300 font-mono">45.0 150.0 250.5 50.0 30.2 -1</code><br>
+                  Berapa jumlah kembang kol kategori <strong>KECIL</strong>?
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk5-q3" placeholder="Jumlah kecil..." class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">4</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Lanjutan Problem 4 (Masukan yang sama di atas):</strong><br>
+                  <code class="text-cyan-300 font-mono">45.0 150.0 250.5 50.0 30.2 -1</code> (ingat: 50.0 masuk kategori Sedang)<br>
+                  Berapa jumlah kembang kol kategori <strong>SEDANG</strong>?
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk5-q4" placeholder="Jumlah sedang..." class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-3 px-3 text-cyan-400 font-bold">5</td>
+                <td class="py-3 px-3 font-sans">
+                  <strong class="text-white">Problem 5 (Menggambar Segitiga Bintang):</strong><br>
+                  Jika masukan <code>n = 4</code> (baris 1 mencetak 4 bintang, baris 2 mencetak 3 bintang, dst.),<br>
+                  berapa <strong>total seluruh karakter bintang (*)</strong> yang tercetak?
+                </td>
+                <td class="py-3 px-3">
+                  <input type="number" id="wk5-q5" placeholder="Total * ..." class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-emerald-400">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="checkWorksheet5()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+          <i class="fa-solid fa-check-double mr-1.5"></i> Periksa Jawaban Saya
+        </button>
+      </div>
+
+      <div id="wk5-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- 6. PANEL KIRIM LAPORAN KELULUSAN KE WHATSAPP GURU (ANTI-EDIT / CHECKSUM) -->
+    <section id="wa-report-section" class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono text-emerald-400 uppercase">Pengumpulan Tugas • Verifikasi Integritas Data</span>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+            Kirim Laporan Selesai 100% ke WhatsApp Guru
+          </h3>
+        </div>
+        <span id="wa-lock-badge" class="self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          <i class="fa-solid fa-lock mr-1"></i> Terkunci (Selesaikan 4/4 Tahap)
+        </span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Setelah seluruh <strong>4 Tahap (100%)</strong> selesai, isi identitas lengkap di bawah ini untuk membuat <strong>Token Verifikasi Anti-Edit</strong> dan mengirim rekap jawaban otomatis ke WhatsApp Guru (<code class="text-emerald-300 font-bold">085648975596</code>).
+      </p>
+
+      <!-- Form Identitas Siswa -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1.5">Nama Lengkap Siswa <span class="text-rose-400">*</span></label>
+          <input type="text" id="student-name" oninput="refreshReportPreview()" placeholder="Contoh: Ahmad Fauzan" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1.5">Kelas <span class="text-rose-400">*</span></label>
+          <input type="text" id="student-class" oninput="refreshReportPreview()" placeholder="Contoh: X-3" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1.5">Nomor Absen <span class="text-rose-400">*</span></label>
+          <input type="number" id="student-absen" oninput="refreshReportPreview()" placeholder="Contoh: 12" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Pratinjau Laporan & Token Anti-Edit -->
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-mono text-slate-400"><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> Pratinjau Pesan &amp; Tanda Tangan Digital (Checksum):</span>
+          <span id="report-hash-pill" class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">
+            SIG5: MENUNGGU_100%
+          </span>
+        </div>
+        <pre id="wa-preview-text" class="text-xs font-mono text-slate-300 bg-slate-900/80 border border-slate-800 rounded-lg p-3 whitespace-pre-wrap select-none">Selesaikan 4/4 tahap terlebih dahulu untuk membuka pratinjau laporan...</pre>
+        <p class="text-[11px] text-slate-400">
+          <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i>
+          <strong>Keamanan Anti-Edit:</strong> Kode <code class="text-amber-300">SIG5-XXXX-XXXX-XXXX</code> dihitung secara matematis dari Nama, Kelas, Absen, Status 100%, Waktu Selesai, dan seluruh jawaban Aktivitas 10.2-06-U.
+        </p>
+      </div>
+
+      <!-- Tombol Aksi Kirim WA & Salin -->
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button id="btn-copy-report" onclick="copyReportToClipboard()" disabled class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed transition flex items-center justify-center gap-2">
+          <i class="fa-regular fa-copy"></i> Salin Teks Laporan
+        </button>
+        <button id="btn-send-wa" onclick="sendReportToWhatsApp()" disabled class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-500 cursor-not-allowed transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i> Kirim Hasil ke WA Guru (085648975596)
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. PANEL KHUSUS GURU: VERIFIKATOR KEASLIAN PESAN WHATSAPP -->
+    <section class="bg-slate-950/90 border border-slate-800/90 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white">Panel Verifikator Khusus Guru (Cek Keaslian Laporan Pertemuan 5)</h4>
+            <p class="text-[11px] text-slate-400">Tempelkan pesan WhatsApp dari siswa untuk memeriksa keaslian laporan &amp; tanda tangan digital <code>SIG5-...</code>.</p>
+          </div>
+        </div>
+        <button onclick="toggleTeacherVerifier()" id="btn-toggle-verifier" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition">
+          <i class="fa-solid fa-eye mr-1"></i> Buka Alat Cek Guru
+        </button>
+      </div>
+
+      <div id="teacher-verifier-box" class="hidden space-y-3 pt-2 border-t border-slate-800/80">
+        <textarea id="verifier-wa-input" rows="5" placeholder="Tempelkan (Paste) seluruh teks pesan WhatsApp Pertemuan 5 yang dikirim siswa ke sini..." class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-400 rounded-xl p-3 text-xs font-mono text-slate-200 focus:outline-none"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="document.getElementById('verifier-wa-input').value=''; document.getElementById('verifier-result').classList.add('hidden');" class="px-3 py-2 rounded-xl text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            Bersihkan
+          </button>
+          <button onclick="verifyWhatsAppMessage()" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/20 transition">
+            <i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i> Verifikasi Tanda Tangan Digital
+          </button>
+        </div>
+        <div id="verifier-result" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong class="text-slate-300">Modul Informatika Kelas X</strong> — Bab 2: Algoritma dan Struktur Data (Pertemuan 5 dari 8)</p>
+      <p class="text-purple-400/80 font-mono">Siap lanjut ke Pertemuan 6: Subprogram, Fungsi (Function) &amp; Rekursi</p>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 border border-emerald-500/60 text-emerald-200 rounded-xl p-3.5 shadow-2xl text-xs"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const stateP5 = {
+      stage1: false,
+      stage2: false,
+      testedPatterns: new Set(),
+      simDone: false,
+      worksheetDone: false,
+      completedAt: null
+    };
+
+    const TEACHER_WA_NUMBER = '6285648975596';
+
+    // ==================== SIMULATOR NESTED LOOP (TAHAP 3) ====================
+    function renderLoopPattern(type) {
+      const n = parseInt(document.getElementById('loop-n-slider').value, 10) || 5;
+      const outEl = document.getElementById('loop-console-output');
+      const statsEl = document.getElementById('loop-stats-label');
+
+      let lines = [];
+      let iterations = 0;
+
+      if (type === 'triangle') {
+        for (let i = 0; i < n; i++) {
+          let row = '';
+          for (let j = 0; j < n - i; j++) {
+            row += '*';
+            iterations++;
+          }
+          lines.push(row);
+        }
+        outEl.className = 'text-cyan-300 text-sm leading-snug tracking-widest bg-slate-900/70 border border-slate-800/80 rounded-lg p-4 min-h-[165px] overflow-x-auto';
+      } else if (type === 'patternX') {
+        for (let i = 0; i < n; i++) {
+          let row = '';
+          for (let j = 0; j < n; j++) {
+            if (i === j || i + j === n - 1) {
+              row += '*';
+            } else {
+              row += '-';
+            }
+            iterations++;
+          }
+          lines.push(row);
+        }
+        outEl.className = 'text-amber-300 text-sm leading-snug tracking-widest bg-slate-900/70 border border-slate-800/80 rounded-lg p-4 min-h-[165px] overflow-x-auto';
+      } else if (type === 'twoCounter') {
+        for (let i = 1; i <= n; i++) {
+          let row = [];
+          for (let j = i; j <= n; j++) {
+            row.push(j);
+            iterations++;
+          }
+          lines.push(row.join(' '));
+        }
+        outEl.className = 'text-purple-300 text-sm leading-snug tracking-normal bg-slate-900/70 border border-slate-800/80 rounded-lg p-4 min-h-[165px] overflow-x-auto';
+      }
+
+      outEl.textContent = lines.join('\n');
+      statsEl.textContent = `Ukuran n=${n} • Total Iterasi Loop Dalam: ${iterations}x`;
+
+      stateP5.testedPatterns.add(type);
+      const badge = document.getElementById('loop-sim-badge');
+      if (stateP5.testedPatterns.size >= 2 && !stateP5.simDone) {
+        stateP5.simDone = true;
+        badge.textContent = '✓ Simulasi Pola Selesai';
+        badge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        updateProgress();
+        showToast('Simulator Nested Loop selesai! Tahap 3 tercatat tuntas.');
+      } else if (!stateP5.simDone) {
+        badge.textContent = `Pola Diuji: ${stateP5.testedPatterns.size}/2 Pola`;
+      }
+    }
+
+    // ==================== VALIDASI LEMBAR KERJA (TAHAP 4) ====================
+    function checkWorksheet5() {
+      const expected = {
+        'wk5-q1': 5,  // i = 0, 1, 2, 3, 4 -> 5 angka
+        'wk5-q2': 25, // (10 + 20 + 30 + 40) / 4 = 25
+        'wk5-q3': 2,  // Kecil (<50): 45.0 dan 30.2 -> 2 buah
+        'wk5-q4': 2,  // Sedang (50..200): 150.0 dan 50.0 -> 2 buah
+        'wk5-q5': 10  // 4 + 3 + 2 + 1 = 10 bintang
+      };
+
+      let correct = 0;
+      const total = Object.keys(expected).length;
+
+      Object.entries(expected).forEach(([id, ans]) => {
+        const el = document.getElementById(id);
+        const val = parseInt(el.value.trim(), 10);
+        if (!isNaN(val) && val === ans) {
+          correct++;
+          el.className = el.className.replace(/border-slate-700|border-rose-500/g, '') + ' border-emerald-500 bg-emerald-950/30';
+        } else {
+          el.className = el.className.replace(/border-slate-700|border-emerald-500/g, '') + ' border-rose-500 bg-rose-950/30';
+        }
+      });
+
+      const fb = document.getElementById('wk5-feedback');
+      fb.classList.remove('hidden');
+
+      if (correct === total) {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-950/40 border border-emerald-500/40 text-emerald-200';
+        fb.innerHTML = '<strong>🎉 Sempurna (5/5 Benar)!</strong> Kamu sudah menguasai batas iterasi <code>for</code>, perulangan sentinel <code>while (berat != -1)</code> pada mesin sortir kembang kol, serta jumlah iterasi segitiga <code>4 + 3 + 2 + 1 = 10</code>!';
+        
+        const badge = document.getElementById('badge-wk5-done');
+        badge.textContent = '✓ Selesai (100%)';
+        badge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+
+        if (!stateP5.worksheetDone) {
+          stateP5.worksheetDone = true;
+          updateProgress();
+          showToast('Selamat! Seluruh aktivitas Pertemuan 5 selesai!');
+        }
+      } else {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-950/40 border border-rose-500/40 text-rose-200';
+        fb.innerHTML = `<strong>Hasil Pemeriksaan: ${correct} dari ${total} soal benar.</strong> Periksa kotak berwarna merah—ingat bahwa ukuran <code>50.0</code> gram pada kembang kol masuk ke rentang sedang (<code>50–200</code> gram), dan sentinel <code>-1</code> tidak ikut dihitung.`;
+      }
+    }
+
+    // ==================== ANTI-EDIT CHECKSUM & LAPORAN WHATSAPP ====================
+    function generateAntiEditSignatureP5(payloadString) {
+      const salt = 'SMANSAPA_INF_X_BAB2_PERTEMUAN5_2026_LOOPS';
+      const full = salt + '|' + payloadString + '|' + salt.split('').reverse().join('');
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < full.length; i++) {
+        const ch = full.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i * 11);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      const part1 = (h1 >>> 0).toString(16).toUpperCase().padStart(8, '0');
+      const part2 = (h2 >>> 0).toString(16).toUpperCase().padStart(8, '0');
+      return `SIG5-${part1.slice(0, 4)}-${part2.slice(0, 4)}-${part1.slice(4, 8)}`;
+    }
+
+    function getAnswersSummaryP5() {
+      return {
+        q1: document.getElementById('wk5-q1').value.trim() || '-',
+        q2: document.getElementById('wk5-q2').value.trim() || '-',
+        q3: document.getElementById('wk5-q3').value.trim() || '-',
+        q4: document.getElementById('wk5-q4').value.trim() || '-',
+        q5: document.getElementById('wk5-q5').value.trim() || '-'
+      };
+    }
+
+    function buildWhatsAppReportP5() {
+      const nama = document.getElementById('student-name').value.trim();
+      const kelas = document.getElementById('student-class').value.trim();
+      const absen = document.getElementById('student-absen').value.trim();
+      const ans = getAnswersSummaryP5();
+
+      if (!stateP5.completedAt) {
+        const now = new Date();
+        stateP5.completedAt = now.toLocaleString('id-ID', {
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+      }
+
+      const canonical = [
+        'P5',
+        nama.toUpperCase(),
+        kelas.toUpperCase(),
+        absen,
+        '100%',
+        ans.q1, ans.q2, ans.q3, ans.q4, ans.q5,
+        stateP5.completedAt
+      ].join('#');
+
+      const sig = generateAntiEditSignatureP5(canonical);
+
+      const message =
+`*LAPORAN SELESAI PERTEMUAN 5 (100%)*
+*Materi:* Struktur Kontrol Perulangan & Nested Loop
+----------------------------------
+*Nama Siswa:* ${nama || '(Belum diisi)'}
+*Kelas / Absen:* ${kelas || '-'} / No. ${absen || '-'}
+*Status Progres:* 100% (4/4 Tahap Selesai)
+*Waktu Selesai:* ${stateP5.completedAt} WIB
+
+*REKAP JAWABAN AKTIVITAS 10.2-06-U:*
+- No.1 (Jumlah Angka For 0..4) = ${ans.q1}
+- No.2 (Rataan 10,20,30,40) = ${ans.q2}
+- No.3 (Kembang Kol Kecil) = ${ans.q3}
+- No.4 (Kembang Kol Sedang) = ${ans.q4}
+- No.5 (Total Bintang Segitiga n=4) = ${ans.q5}
+----------------------------------
+*KODE VERIFIKASI ANTI-EDIT:*
+\`${sig}\`
+_(Jangan ubah isi pesan agar tanda tangan tetap valid)_`;
+
+      return { message, sig, isIdentityFilled: Boolean(nama && kelas && absen) };
+    }
+
+    function refreshReportPreview() {
+      const doneCount = [stateP5.stage1, stateP5.stage2, stateP5.simDone, stateP5.worksheetDone].filter(Boolean).length;
+      const isAllDone = doneCount === 4;
+
+      const lockBadge = document.getElementById('wa-lock-badge');
+      const previewEl = document.getElementById('wa-preview-text');
+      const sigPill = document.getElementById('report-hash-pill');
+      const btnWa = document.getElementById('btn-send-wa');
+      const btnCopy = document.getElementById('btn-copy-report');
+
+      if (!isAllDone) {
+        stateP5.completedAt = null;
+        lockBadge.innerHTML = `<i class="fa-solid fa-lock mr-1"></i> Terkunci (${doneCount}/4 Tahap Selesai)`;
+        lockBadge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        sigPill.textContent = 'SIG5: MENUNGGU_100%';
+        previewEl.textContent = `Selesaikan seluruh 4 tahap terlebih dahulu (saat ini ${doneCount}/4 tahap selesai) untuk membuka laporan WhatsApp...`;
+
+        btnWa.disabled = true;
+        btnWa.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-500 cursor-not-allowed transition flex items-center justify-center gap-2';
+        btnCopy.disabled = true;
+        btnCopy.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed transition flex items-center justify-center gap-2';
+        return;
+      }
+
+      const report = buildWhatsAppReportP5();
+      lockBadge.innerHTML = `<i class="fa-solid fa-lock-open mr-1"></i> Siap Dikirim (100% Selesai)`;
+      lockBadge.className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      sigPill.textContent = report.sig;
+      previewEl.textContent = report.message;
+
+      if (report.isIdentityFilled) {
+        btnWa.disabled = false;
+        btnWa.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 cursor-pointer transition flex items-center justify-center gap-2';
+        btnCopy.disabled = false;
+        btnCopy.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition flex items-center justify-center gap-2';
+      } else {
+        btnWa.disabled = true;
+        btnWa.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-amber-400/80 border border-amber-500/30 cursor-not-allowed transition flex items-center justify-center gap-2';
+        btnCopy.disabled = true;
+        btnCopy.className = 'w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed transition flex items-center justify-center gap-2';
+      }
+    }
+
+    function sendReportToWhatsApp() {
+      const report = buildWhatsAppReportP5();
+      if (!report.isIdentityFilled) {
+        showToast('Lengkapi Nama, Kelas, dan Nomor Absen terlebih dahulu!');
+        return;
+      }
+      const waUrl = `https://wa.me/${TEACHER_WA_NUMBER}?text=${encodeURIComponent(report.message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Membuka WhatsApp untuk mengirim laporan Pertemuan 5 ke 085648975596!');
+    }
+
+    function copyReportToClipboard() {
+      const report = buildWhatsAppReportP5();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = report.message;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks laporan & kode verifikasi anti-edit berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks laporan.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // ==================== VERIFIKATOR KHUSUS GURU ====================
+    function toggleTeacherVerifier() {
+      const box = document.getElementById('teacher-verifier-box');
+      const btn = document.getElementById('btn-toggle-verifier');
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i> Tutup Alat Cek Guru';
+      } else {
+        box.classList.add('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-eye mr-1"></i> Buka Alat Cek Guru';
+      }
+    }
+
+    function verifyWhatsAppMessage() {
+      const rawText = document.getElementById('verifier-wa-input').value;
+      const resBox = document.getElementById('verifier-result');
+      resBox.classList.remove('hidden');
+
+      if (!rawText.trim()) {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-amber-950/40 border border-amber-500/40 text-amber-200';
+        resBox.innerHTML = '<strong>⚠️ Kotak Masih Kosong:</strong> Tempelkan seluruh pesan laporan Pertemuan 5 dari WhatsApp siswa.';
+        return;
+      }
+
+      const namaMatch = rawText.match(/\*Nama Siswa:\*\s*(.+)/i);
+      const kelasAbsenMatch = rawText.match(/\*Kelas \/ Absen:\*\s*(.+?)\s*\/\s*No\.\s*(\d+)/i);
+      const statusMatch = rawText.match(/\*Status Progres:\*\s*(100%)/i);
+      const waktuMatch = rawText.match(/\*Waktu Selesai:\*\s*(.+?)\s*WIB/i);
+
+      const q1Match = rawText.match(/No\.1 \(Jumlah Angka For 0\.\.4\) = ([^\n]+)/i);
+      const q2Match = rawText.match(/No\.2 \(Rataan 10,20,30,40\) = ([^\n]+)/i);
+      const q3Match = rawText.match(/No\.3 \(Kembang Kol Kecil\) = ([^\n]+)/i);
+      const q4Match = rawText.match(/No\.4 \(Kembang Kol Sedang\) = ([^\n]+)/i);
+      const q5Match = rawText.match(/No\.5 \(Total Bintang Segitiga n=4\) = ([^\n]+)/i);
+      const sigMatch = rawText.match(/(SIG5-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4})/i);
+
+      if (!namaMatch || !kelasAbsenMatch || !statusMatch || !waktuMatch || !q1Match || !q2Match || !q3Match || !q4Match || !q5Match || !sigMatch) {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-rose-950/50 border border-rose-500/50 text-rose-200';
+        resBox.innerHTML = '<strong>❌ FORMAT TIDAK VALID / TERPOTONG:</strong> Pesan tidak memiliki format Pertemuan 5 yang lengkap atau kode <code>SIG5-XXXX-XXXX-XXXX</code> hilang.';
+        return;
+      }
+
+      const nama = namaMatch[1].trim();
+      const kelas = kelasAbsenMatch[1].trim();
+      const absen = kelasAbsenMatch[2].trim();
+      const waktu = waktuMatch[1].trim();
+
+      const canonical = [
+        'P5',
+        nama.toUpperCase(),
+        kelas.toUpperCase(),
+        absen,
+        '100%',
+        q1Match[1].trim(), q2Match[1].trim(), q3Match[1].trim(), q4Match[1].trim(), q5Match[1].trim(),
+        waktu
+      ].join('#');
+
+      const expectedSig = generateAntiEditSignatureP5(canonical);
+      const submittedSig = sigMatch[1].toUpperCase().trim();
+
+      if (submittedSig === expectedSig) {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-emerald-950/50 border border-emerald-500/50 text-emerald-200 space-y-1';
+        resBox.innerHTML = `
+          <div class="font-bold text-emerald-300 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-lg"></i> VALID &amp; ASLI (PERTEMUAN 5 TERVERIFIKASI)
+          </div>
+          <p>Laporan atas nama <strong>${nama}</strong> (Kelas <strong>${kelas}</strong>, Absen <strong>${absen}</strong>) terkonfirmasi asli dari sistem pada <strong>${waktu} WIB</strong>.</p>
+          <p class="font-mono text-xs text-emerald-300/90">Checksum Cocok: ${expectedSig}</p>
+        `;
+      } else {
+        resBox.className = 'p-4 rounded-xl text-xs sm:text-sm bg-rose-950/50 border border-rose-500/50 text-rose-200 space-y-1';
+        resBox.innerHTML = `
+          <div class="font-bold text-rose-300 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-lg"></i> PALSU / TELAH DIEDIT MANUAL DI WHATSAPP!
+          </div>
+          <p>Isi pesan telah diubah setelah dibuat oleh aplikasi.</p>
+          <p class="font-mono text-xs text-rose-300">Kode di Pesan: ${submittedSig} &ne; Seharusnya: ${expectedSig}</p>
+        `;
+      }
+    }
+
+    // ==================== KONTROL PROGRES & RESET ====================
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.innerHTML = `<div class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400 text-base"></i><span>${msg}</span></div>`;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function updateProgress() {
+      const done = [stateP5.stage1, stateP5.stage2, stateP5.simDone, stateP5.worksheetDone].filter(Boolean).length;
+      const pct = Math.round((done / 4) * 100);
+      document.getElementById('p5-progress-text').textContent = `${pct}% (${done}/4 Tahap)`;
+      document.getElementById('p5-progress-bar').style.width = `${pct}%`;
+      refreshReportPreview();
+    }
+
+    function toggleStageDone(num) {
+      const key = num === 1 ? 'stage1' : 'stage2';
+      stateP5[key] = !stateP5[key];
+      const btn = document.getElementById(`btn-stage-${num}`);
+      if (stateP5[key]) {
+        btn.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Sudah Dipahami`;
+        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition self-start sm:self-center';
+        showToast(`Tahap ${num} berhasil ditandai selesai!`);
+      } else {
+        btn.innerHTML = `<i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham ${num === 1 ? 'Tahap 1' : 'Nested Loop'}`;
+        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center';
+      }
+      updateProgress();
+    }
+
+    function resetSession5() {
+      stateP5.stage1 = false;
+      stateP5.stage2 = false;
+      stateP5.testedPatterns.clear();
+      stateP5.simDone = false;
+      stateP5.worksheetDone = false;
+      stateP5.completedAt = null;
+
+      [1, 2].forEach(num => {
+        const btn = document.getElementById(`btn-stage-${num}`);
+        btn.innerHTML = `<i class="fa-regular fa-circle-check mr-1"></i> Tandai Paham ${num === 1 ? 'Tahap 1' : 'Nested Loop'}`;
+        btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition self-start sm:self-center';
+      });
+
+      document.getElementById('loop-sim-badge').textContent = 'Belum Diuji (Uji Minimal 2 Pola)';
+      document.getElementById('loop-sim-badge').className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400';
+      document.getElementById('loop-stats-label').textContent = 'Total Iterasi: -';
+      document.getElementById('loop-console-output').textContent = 'Pilih salah satu tombol pola di sebelah kiri untuk menjalankan nested loop...';
+
+      ['wk5-q1', 'wk5-q2', 'wk5-q3', 'wk5-q4', 'wk5-q5'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.className = el.className.replace(/border-emerald-500|border-rose-500|bg-emerald-950\/30|bg-rose-950\/30/g, '') + ' border-slate-700';
+      });
+      document.getElementById('wk5-feedback').classList.add('hidden');
+      document.getElementById('badge-wk5-done').textContent = 'Belum Selesai';
+      document.getElementById('badge-wk5-done').className = 'self-start sm:self-center text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-slate-400';
+
+      updateProgress();
+      showToast('Pertemuan 5 telah di-reset ke awal.');
+    }
+
+    window.onload = function() {
+      updateProgress();
+    };
+  </script>
+</body>
+</html>
